@@ -20,6 +20,9 @@ pnpm-debug.log*
 # macOS-specific files
 .DS_Store
 
+# Original event photos stay local; publish only the optimized selection.
+/public/images/posadev-2026/*.JPG
+
 # jetbrains setting folder
 .idea/
 

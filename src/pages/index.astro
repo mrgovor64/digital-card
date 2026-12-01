@@ -101,6 +101,8 @@ const speakingEngagements = [
     location: "Guadalajara, Mexico",
     title: "Password123! – How Did We Get Here?",
     type: "Conference talk",
+    image: "/images/posadev-2026-speaking.webp",
+    imageAlt: "Vladimir Govorukhin speaking at POSADEV 2026 in front of his presentation",
     upcoming: buildDate < "2026-11-28",
   },
 ];
@@ -243,6 +245,7 @@ const personSchema = {
           {
             speakingEngagements.map((event) => (
               <article class="speaking-card" data-event-date={event.date}>
+                <div class="event-copy">
                 <div class="event-topline">
                   {
                     event.upcoming && (
@@ -261,6 +264,16 @@ const personSchema = {
                 </p>
                 <h3>{event.title}</h3>
                 <p class="event-type">{event.type}</p>
+                </div>
+                <img
+                  class="event-photo"
+                  src={event.image}
+                  alt={event.imageAlt}
+                  width="1200"
+                  height="1424"
+                  loading="lazy"
+                  decoding="async"
+                />
               </article>
             ))
           }
