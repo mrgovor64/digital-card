@@ -26,14 +26,16 @@ const structuredDataJson = structuredData
 const structuredDataHash = structuredDataJson
   ? `'sha256-${createHash("sha256").update(structuredDataJson).digest("base64")}'`
   : "";
+const tagManagerInit = "window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());";
+const tagManagerInitHash = `'sha256-${createHash("sha256").update(tagManagerInit).digest("base64")}'`;
 const contentSecurityPolicy = import.meta.env.PROD
   ? [
       "default-src 'self'",
-      `script-src 'self' ${structuredDataHash}`.trim(),
+      `script-src 'self' https://www.googletagmanager.com ${structuredDataHash} ${tagManagerInitHash}`,
       "style-src 'self'",
-      "img-src 'self' data:",
+      "img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com",
       "font-src 'self'",
-      "connect-src 'self'",
+      "connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com",
       "media-src 'none'",
       "object-src 'none'",
       "frame-src 'none'",
@@ -59,6 +61,8 @@ const contentSecurityPolicy = import.meta.env.PROD
         <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />
       )
     }
+    <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NQ7D3GS4"></script>
+    <script is:inline set:html={tagManagerInit} />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
